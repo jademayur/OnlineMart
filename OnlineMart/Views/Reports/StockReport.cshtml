@@ -1,0 +1,23 @@
+﻿@model List<OnlineMart.Models.StockReportVM>
+
+<h2>Stock Report</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Stock</th>
+            <th>Average Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.CurrentStock</td>
+                <td>@item.AvgPrice.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+</table>

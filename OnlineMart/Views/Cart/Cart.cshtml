@@ -1,0 +1,66 @@
+﻿@model List<OnlineMart.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Your cart is empty!</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                decimal grandTotal = 0;
+            }
+            @foreach (var item in Model)
+            {
+                var lineTotal = item.Product.Price * item.Qty;
+                grandTotal += lineTotal;
+
+                <tr>
+                    <td>
+                        <img src="@item.Product.ImagePath" width="60" height="60" style="object-fit:cover;" />
+                    </td>
+                    <td>@item.Product.Name</td>
+                    <td>@item.Product.Price</td>
+                    <td>@item.Qty</td>
+                    <td>@lineTotal</td>
+
+                    <td>
+                        <a href="/Cart/Remove/@item.Id" class="btn btn-danger btn-sm">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+            }
+
+            <tr>
+                <td colspan="4" align="right">
+                    <strong>Grand Total:</strong>
+                </td>
+                <td colspan="2">
+                    <strong>@grandTotal</strong>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-controller="Cart" asp-action="ProcessCheckout" method="post">
+        <button type="submit" class="btn btn-success">Process to Checkout</button>
+    </form>
+}

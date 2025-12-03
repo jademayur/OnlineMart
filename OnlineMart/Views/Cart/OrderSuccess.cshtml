@@ -1,0 +1,31 @@
+﻿@model OnlineMart.Models.Order
+
+<h2>Order Placed Successfully!</h2>
+<p>Order ID: @Model.Id</p>
+<p>Order Date: @Model.OrderDate</p>
+<p>Status: @Model.Status</p>
+
+<h4>Products</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Qty</td>
+                <td>@item.Price</td>
+                <td>@(item.Price* item.Qty)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Product" asp-action="List" class="btn btn-primary">Continue Shopping</a>

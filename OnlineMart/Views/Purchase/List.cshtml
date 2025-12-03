@@ -1,0 +1,32 @@
+﻿@model List<OnlineMart.Models.Purchase>
+
+<h2>Purchase List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Purchase ID</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Items</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var purchase in Model)
+        {
+            <tr>
+                <td>@purchase.Id</td>
+                <td>@purchase.PurchaseDate.ToString("dd/MM/yyyy")</td>
+                <td>@purchase.TotalAmount</td>
+                <td>
+                    <ul>
+                        @foreach (var item in purchase.PurchaseItems)
+                        {
+                            <li>@item.Product.Name (Qty: @item.Quantity, Price: @item.PricePerUnit)</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

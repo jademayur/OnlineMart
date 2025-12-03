@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model OnlineMart.Models.User
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add User" : "Edit User";
+}
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@(Model.Id == 0? "Add" :"Edit")">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label asp-for="UserName">User Name</label>
+        <input asp-for="UserName" class="form-control" required />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" class="form-control" type="password" required />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" required />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Mobile">Mobile</label>
+        <input asp-for="Mobile" class="form-control" required />
+        <span asp-validation-for="Mobile" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="UserType">User Type</label>
+        <select asp-for="UserType" class="form-control" required>
+            <option value="">-- Select User Type --</option>
+            <option value="Admin">Admin</option>
+            <option value="Vendor">Vendor</option>
+            <option value="Customer">Customer</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label asp-for="Status">Status</label>
+        <select asp-for="Status" class="form-control" required>
+            <option value="">-- Select Status --</option>
+            <option value="Active">Active</option>
+            <option value="De-Active">De-Active</option>
+        </select>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">@(Model.Id == 0 ? "Save" : "Update")</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
